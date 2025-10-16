@@ -46,7 +46,11 @@ publishing {
             groupId = "com.wickr.crypto"
             version = gradle.versionNumber
             artifactId project.getName()
-            artifact("build/outputs/aar/${fileName}")
+            afterEvaluate {
+                artifact bundleReleaseAar
+                //artifact sourcesJar
+                //artifact packageJavadoc
+            }
         }
     }
 }
